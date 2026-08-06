@@ -72,7 +72,7 @@ export default function Home() {
         <div className="brand-copy">
           <span className="eyebrow">PERIOD RHETORIC LAB · 大模型年代改写</span>
           <h1>选一种文体，粘贴全文，一键改写</h1>
-          <p className="lede">不用拆分人物、时间、地点和事实。大模型会先理解完整材料，再按照所选文体重新组织叙事与年代语言。</p>
+          <p className="lede">不用拆分人物、时间、地点和事实。DeepSeek 会先理解完整材料，再按照所选文体重新组织叙事与年代语言。</p>
         </div>
         <aside className="fingerprint" aria-label="使用方法">
           <div className="fingerprint-title"><span>只需两步</span><small>默认大模型模式</small></div>
@@ -107,26 +107,27 @@ export default function Home() {
             <span>完整文本 <em>直接粘贴，不必拆分</em></span>
             <textarea rows={16} value={fullText} onChange={(event) => setFullText(event.target.value)} placeholder="把需要改写的完整文本粘贴到这里……" />
           </label>
-          <p className={styles.hint}>大模型会保留原稿事实，重新安排文章结构，并使用符合所选文体的年代词汇与论述方式。</p>
+          <p className={styles.hint}>DeepSeek 会保留原稿事实，重新安排文章结构，并使用符合所选文体的年代词汇与论述方式。</p>
+          <p className={styles.privacyNotice}>隐私提示：生成时，完整文本将发送至 DeepSeek API 处理。请勿提交不希望交由第三方处理的个人、保密或敏感信息；API 密钥仅保存在网站后端，不会进入网页源码。</p>
           {error ? <p role="alert" className={styles.hint}>{error}</p> : null}
           <div className={`form-footer ${styles.simpleFooter}`}>
             <button type="button" className="text-button" disabled={isGenerating} onClick={() => { setFullText(""); setResult(""); setError(""); }}>清空</button>
             <button type="submit" className="generate-button" disabled={!fullText.trim() || isGenerating}>
-              <span>{isGenerating ? "大模型正在改写……" : "一键生成年代文本"}</span><b aria-hidden="true">→</b>
+              <span>{isGenerating ? "DeepSeek 正在改写……" : "一键生成年代文本"}</span><b aria-hidden="true">→</b>
             </button>
           </div>
         </form>
 
         <section className="output-panel" aria-live="polite" aria-busy={isGenerating}>
           <div className="panel-heading output-heading">
-            <div><span className="section-index">02</span><h2>油印稿</h2><small>{selectedGenre?.label} · 大模型模式</small></div>
+            <div><span className="section-index">02</span><h2>油印稿</h2><small>{selectedGenre?.label} · DeepSeek 模式</small></div>
             <button type="button" className="copy-button" onClick={copyResult} disabled={!result}>{copied ? "已复制" : "复制全文"}</button>
           </div>
           <article className={result ? "paper has-content" : "paper empty"}>
             <div className="paper-rule" aria-hidden="true"><span>内部材料</span></div>
             {result ? (
               <>
-                <span className="paper-kicker">历史语体模拟 · 大模型生成</span>
+                <span className="paper-kicker">历史语体模拟 · DeepSeek 生成</span>
                 <div className="document-text">{result}</div>
                 <div className="paper-footer"><span>—— 完 ——</span><small>历史语体模拟，不构成现实事实判断</small></div>
               </>
@@ -145,7 +146,7 @@ export default function Home() {
           <div><b>三</b><h3>保留事实边界</h3><p>不凭空增加具体人物、地点、数字和现实指控。</p></div>
         </div>
       </section>
-      <footer className="site-footer"><span>年代文风生成器</span><p>默认由大模型改写；高级材料卡作为可选功能保留。</p></footer>
+      <footer className="site-footer"><span>年代文风生成器</span><p>默认由 DeepSeek 改写；高级材料卡作为可选功能保留。</p></footer>
     </main>
   );
 }

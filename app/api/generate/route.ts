@@ -11,19 +11,8 @@ function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-function extractOutputText(payload: {
-  output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
-}) {
-  return payload.output
-    ?.flatMap((item) => item.content || [])
-    .filter((item) => item.type === "output_text" && item.text)
-    .map((item) => item.text)
-    .join("\n")
-    .trim();
-}
-
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.DEEPSEEK_API_KEY;
   if (!apiKey) return json({ error: "生成服务尚未配置，请联系站点管理员。" }, 503);
 
   let body: { genre?: Genre; text?: string };
@@ -52,33 +41,35 @@ export async function POST(request: Request) {
 目标文体：${genreDirections[genre]}`;
 
   try {
-    const openAIResponse = await fetch("https://api.openai.com/v1/responses", {
+    const deepSeekResponse = await fetch("https://api.deepseek.com/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "gpt-5.6-terra",
-        instructions,
-        input: `请改写以下完整材料：\n\n${sourceText}`,
-        reasoning: { effort: "low" },
-        text: { verbosity: "medium" },
-        max_output_tokens: 4000,
-        store: false,
+        model: "deepseek-v4-pro",
+        messages: [
+          { role: "system", content: instructions },
+          { role: "user", content: `请改写以下完整材料：\n\n${sourceText}` },
+        ],
+        thinking: { type: "enabled" },
+        reasoning_effort: "high",
+        max_tokens: 4000,
+        stream: false,
       }),
     });
 
-    const payload = (await openAIResponse.json()) as {
+    const payload = (await deepSeekResponse.json()) as {
       error?: { message?: string };
-      output?: Array<{ content?: Array<{ type?: string; text?: string }> }>;
+      choices?: Array<{ message?: { content?: string } }>;
     };
-    if (!openAIResponse.ok) {
-      console.error("OpenAI generation failed", openAIResponse.status, payload.error?.message);
+    if (!deepSeekResponse.ok) {
+      console.error("DeepSeek generation failed", deepSeekResponse.status, payload.error?.message);
       return json({ error: "大模型暂时无法完成生成，请稍后再试。" }, 502);
     }
 
-    const generatedText = extractOutputText(payload);
+    const generatedText = payload.choices?.[0]?.message?.content?.trim();
     if (!generatedText) return json({ error: "模型没有返回可用文本，请重新生成。" }, 502);
     return json({ text: generatedText });
   } catch (error) {

@@ -36,6 +36,16 @@
   line-height: 1.7;
 }
 
+.privacyNotice {
+  margin: -8px 0 18px;
+  padding: 11px 13px;
+  border-left: 3px solid #9c241f;
+  background: rgba(156, 36, 31, .06);
+  color: #5f5549;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 .simpleFooter {
   align-items: center;
 }
