@@ -1,0 +1,47 @@
+.advancedBar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px;
+  background: #24231f;
+  color: #f4efe4;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.advancedBar button {
+  border: 1px solid rgba(255,255,255,.35);
+  background: transparent;
+  color: inherit;
+  padding: 8px 13px;
+}
+
+.advancedBar button:hover {
+  border-color: #f4efe4;
+}
+
+.pasteField textarea {
+  min-height: 330px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hint {
+  margin: -5px 0 17px;
+  color: #777066;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.simpleFooter {
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .advancedBar { padding: 9px 12px; }
+  .pasteField textarea { min-height: 280px; }
+  .simpleFooter { align-items: stretch; }
+}
